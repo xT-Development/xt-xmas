@@ -32,12 +32,11 @@ Start order: ox_lib, oxmysql, ox_inventory, ox_target or sleepless_interact, the
 ## Configuration
 | File | Holds | Seen by |
 |---|---|---|
-| `configs/shared.lua` | karma tiers, collectibles, Santa, starting trees and decorations | server and players |
+| `configs/shared.lua` | karma tiers, collectibles, Santa, the tree and decoration models | server and players |
 | `configs/client.lua` | interaction system, search and pickup timings | players |
 | `configs/server.lua` | rewards, loot, advent prizes, goal, limits | server |
-| `configs/locations.lua` | starting pickup spots | server |
 
-The first start copies the pickup spots, trees, decorations and snowball fight spots into `data/locations.json`. From then on that file is the source: edit it in game on the admin page's Locations tab, or delete it to start over from the configs.
+`data/locations.json` holds the pickup spots, trees, decorations and snowball fight spots, and comes with a starting set. Change them in game on the admin page's Locations tab. When you update xt-xmas, keep your copy of that file, or your placements go back to the starting set.
 
 Works with Qbox, ESX, ox_core and ND_Core. The candy cane and snowball launcher rewards need a recent game build.
 

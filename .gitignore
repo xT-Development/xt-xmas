@@ -28,8 +28,8 @@ desktop.ini
 *.code-workspace
 /.agents
 
-# Admin-placed locations (written at runtime by /xmasplaces)
-data/*.json
+# The copy of an unreadable data/locations.json, kept beside the fresh one
+data/locations.broken.json
 
 /preview/
 /showcase/

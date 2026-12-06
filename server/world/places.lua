@@ -1,6 +1,5 @@
--- Admin-editable locations kept in data/locations.json, seeded from the configs on first run
+-- Admin-editable locations kept in data/locations.json: hunt spawns, trees, decorations and snowball fight spots
 local shared = require 'configs.shared'
-local seed = require 'configs.locations'
 
 local FILE = 'data/locations.json'
 local BROKEN = 'data/locations.broken.json'
@@ -14,37 +13,6 @@ for _, model in ipairs(shared.decorationModels or {}) do allowed.decor[model] = 
 
 local store
 local rev = 0
-
-local function seedKind(kind)
-    local list = {}
-
-    if kind == 'spawns' then
-        for i = 1, #(seed.spawns or {}) do
-            list[i] = { id = i, coords = xtlib.to.coords(seed.spawns[i]) }
-        end
-    elseif kind == 'fights' then
-        for i, spot in ipairs(seed.fights or {}) do
-            list[i] = { id = i, name = xtlib.to.text(spot.name, NAME_LENGTH) or ('Spot %d'):format(i), coords = xtlib.to.coords(spot.coords) }
-        end
-    else
-        for i, entry in ipairs((kind == 'trees' and shared.trees or shared.decorations) or {}) do
-            list[i] = { id = i, model = entry.model, coords = xtlib.to.coords(entry.coords, true) }
-        end
-    end
-
-    return list
-end
-
-local function fromSeed()
-    local data = { next = {} }
-
-    for kind in pairs(KINDS) do
-        data[kind] = seedKind(kind)
-        data.next[kind] = #data[kind] + 1
-    end
-
-    return data
-end
 
 local function round(v)
     return v and math.floor(v * 1000 + 0.5) / 1000
@@ -70,34 +38,21 @@ end
 
 local function load()
     local raw = LoadResourceFile(cache.resource, FILE)
+    local ok, data = pcall(json.decode, raw or '{}')
+
     if not raw then
-        store = fromSeed()
-        save()
-        lib.print.info(('created %s from the configs'):format(FILE))
-        return
-    end
-
-    local ok, data = pcall(json.decode, raw)
-    if not ok or type(data) ~= 'table' then
+        lib.print.error(('%s is missing; starting with no locations (restore it from the release zip)'):format(FILE))
+    elseif not ok or type(data) ~= 'table' then
         SaveResourceFile(cache.resource, BROKEN, raw, -1)
-        lib.print.error(('%s is unreadable; copied it to %s and started from the configs'):format(FILE, BROKEN))
-        store = fromSeed()
-        save()
-        return
+        lib.print.error(('%s is unreadable; copied it to %s and started with no locations'):format(FILE, BROKEN))
     end
 
+    if type(data) ~= 'table' then data = {} end
     store = { next = {} }
-    local seeded = false
 
     for kind in pairs(KINDS) do
         store[kind] = {}
         local top = 0
-
-        if data[kind] == nil then
-            store[kind] = seedKind(kind)
-            top = #store[kind]
-            seeded = true
-        end
 
         for _, entry in ipairs(type(data[kind]) == 'table' and data[kind] or {}) do
             local id = math.tointeger(entry.id)
@@ -115,8 +70,6 @@ local function load()
         local nextId = type(data.next) == 'table' and math.tointeger(data.next[kind]) or 1
         store.next[kind] = math.max(nextId, top + 1)
     end
-
-    if seeded then save() end
 end
 
 local function publish()

@@ -45,15 +45,6 @@ return {
 
     eventBlip = { sprite = 408, color = 1, scale = 0.9 },  -- the snowball fight on the map (408 = flag); its zone uses the same colour
 
-    -- Trees and decorations seed data/locations.json on the first start; after that, edit them in game on /xmasadmin.
-    trees = {                       -- searchable once per player per day
-        { coords = vec4(197.72, -930.78, 30.68, 189.92), model = 'prop_xmas_tree_int' },
-    },
-
-    decorations = {                 -- scenery only
-        { model = 'prop_xmas_ext', coords = vec4(188.60, -944.30, 29.70, 0.0) },
-    },
-
     -- Props admins pick from when adding a tree or a decoration on /xmasadmin. Name each one under "prop" in
     -- locales/en.json. xm3_ props need game build 2802 or newer; older builds just don't list them.
     treeModels = {
