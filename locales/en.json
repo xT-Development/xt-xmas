@@ -1,0 +1,239 @@
+{
+  "ui": {
+    "title": "Santa's Workshop",
+    "close": "Close",
+    "loading": "Checking the list...",
+    "retry": "Try again",
+    "tab": {
+      "overview": "Overview",
+      "rewards": "Rewards",
+      "advent": "Advent",
+      "players": "Players",
+      "goal": "Goal & event",
+      "locations": "Locations"
+    },
+    "karma": {
+      "title": "Santa's list",
+      "of": "%s of %s",
+      "next": "%s more to reach %s"
+    },
+    "santa": {
+      "krampus": "Krampus has your name. Start being good.",
+      "naughty": "A bit mischievous this year. There is still time.",
+      "nice": "You're on the nice list. Keep it up!",
+      "favourite": "One of my favourites this year!"
+    },
+    "hunt": {
+      "title": "Today's hunt",
+      "found": "%s of %s found",
+      "resets": "New hunt at %s"
+    },
+    "goal": {
+      "title": "City goal",
+      "progress": "%s of %s",
+      "reward": "Unlocks the Great Snowball Fight",
+      "where": "Held at %s"
+    },
+    "board": {
+      "title": "Snowball hits",
+      "you": "You: %s",
+      "rank": "#%s",
+      "empty": "No hits yet. Throw a snowball at someone."
+    },
+    "rewards": {
+      "turn_in": "Turn in",
+      "have": "Have",
+      "need": "Need",
+      "redeemed": "Redeemed %s of %s",
+      "redeem": "Redeem",
+      "locked": "Reach %s to unlock",
+      "short": "Not enough yet",
+      "sold_out": "Limit reached",
+      "empty": "Santa hasn't stocked the workshop yet"
+    },
+    "advent": {
+      "title": "Advent calendar",
+      "subtitle": "One door a day",
+      "open": "Open door",
+      "today": "Today",
+      "catchup": "Catch up",
+      "claimed": "Opened",
+      "locked": "Not yet",
+      "missed": "Missed",
+      "empty": "Doors open on December 1"
+    },
+    "admin": {
+      "players": "Players",
+      "online": "%s online",
+      "karma": "Karma",
+      "tier": "Tier",
+      "set": "Set",
+      "saved": "Saved",
+      "id": "ID",
+      "name": "Name",
+      "empty": "No players online",
+      "progress": "Progress",
+      "target": "Target",
+      "spot": "Held at",
+      "save": "Save",
+      "event": "Snowball fight",
+      "event_on": "On at %s",
+      "event_off": "Not running",
+      "start": "Start now",
+      "stop": "Stop",
+      "no_spots": "No spots yet. Add one under Locations.",
+      "title": "Christmas admin",
+      "reached": "Reached",
+      "not_reached": "Not reached",
+      "season_note": "Changes last for this season.",
+      "live": "Live",
+      "left": "left",
+      "length": "per fight",
+      "fact_zone": "%s m zone around the spot",
+      "fact_snowballs": "Everyone inside is topped up to %s snowballs",
+      "fact_auto": "Starts on its own when the city goal is reached",
+      "save_first": "Save the goal first",
+      "show_decor": "Show decorations",
+      "weights": "Each pickup adds %s and each tree search adds %s"
+    }
+  },
+  "tier": {
+    "krampus": "Krampus list",
+    "naughty": "Naughty",
+    "nice": "Nice",
+    "favourite": "Santa's favourite"
+  },
+  "collectible": {
+    "candy_cane": "Candy canes",
+    "gingerbread": "Gingerbread",
+    "ornament": "Ornaments",
+    "coal": "Coal"
+  },
+  "prize": {
+    "money": "Cash",
+    "karma": "Holiday karma"
+  },
+  "reward": {
+    "snowballs": "Snowballs",
+    "candycane": "Candy cane",
+    "pocket_money": "Pocket money",
+    "good_deed": "Good deed",
+    "santas_bonus": "Santa's bonus",
+    "launcher": "Snowball launcher",
+    "repent": "Repent"
+  },
+  "target": {
+    "workshop": "Talk to Santa",
+    "tree": "Search for gifts",
+    "collect": "Pick up"
+  },
+  "progress": {
+    "tree": "Checking for gifts...",
+    "collect": "Picking up..."
+  },
+  "blip": {
+    "santa": "Santa Claus",
+    "event": "Snowball fight"
+  },
+  "notify": {
+    "title": "Christmas",
+    "collected": "%s found. You have %s.",
+    "tree_gift": "You found a present under the tree!",
+    "tree_coal": "Coal. Santa has been watching.",
+    "karma_up": "Holiday karma up %s. Now %s.",
+    "karma_down": "Holiday karma down %s. Now %s.",
+    "advent": "Door opened!",
+    "redeemed": "Enjoy your reward!",
+    "goal_unlocked": "The city reached its goal!",
+    "tree_empty": "Nothing under the tree this time.",
+    "place_added": "%s #%s saved.",
+    "place_moved": "%s moved.",
+    "event_started": "The Great Snowball Fight is on at %s! Free snowballs inside the zone.",
+    "event_ended": "The Great Snowball Fight is over."
+  },
+  "command": {
+    "admin_help": "Open the Christmas admin page"
+  },
+  "error": {
+    "access_denied": "You don't have permission.",
+    "invalid_request": "That didn't work.",
+    "not_loaded": "Your character isn't loaded.",
+    "too_fast": "Slow down.",
+    "too_far": "You're too far away.",
+    "failed": "Something went wrong.",
+    "cannot_carry": "You can't carry that.",
+    "not_active": "That's gone for today.",
+    "already_collected": "You already picked that up.",
+    "already_searched": "You've searched this tree today.",
+    "unknown_reward": "That reward doesn't exist.",
+    "tier_locked": "Santa says you haven't earned that yet.",
+    "limit_reached": "You've had all of those.",
+    "not_enough": "You don't have enough.",
+    "door_locked": "That door isn't open yet.",
+    "door_missed": "That door has closed.",
+    "already_claimed": "You already opened that door.",
+    "place_missing": "That location no longer exists.",
+    "bad_model": "That model isn't in the game files.",
+    "placing": "Finish placing first.",
+    "no_models": "None of the listed props exist on this game build.",
+    "no_spot": "There is no snowball fight spot. Add one under Locations.",
+    "event_running": "A snowball fight is already on.",
+    "event_off": "No snowball fight is on."
+  },
+  "places": {
+    "kind": {
+      "spawns": "Hunt spawns",
+      "trees": "Trees",
+      "decor": "Decorations",
+      "fights": "Snowball fight spots"
+    },
+    "kind_desc": {
+      "spawns": "The pool the daily pickups are drawn from",
+      "trees": "Searchable once per player per day",
+      "decor": "Scenery, shown while decorations are on",
+      "fights": "Where the Great Snowball Fight can be held"
+    },
+    "add": "Add",
+    "distance": "%s m",
+    "teleport": "Teleport to",
+    "move": "Move",
+    "respawn": "Respawn",
+    "respawn_spawn": "Put a pickup here for the rest of today",
+    "respawn_prop": "Rebuild it for every player",
+    "delete": "Delete",
+    "one": {
+      "spawns": "Hunt spawn",
+      "trees": "Tree",
+      "decor": "Decoration",
+      "fights": "Snowball fight spot"
+    },
+    "name": "Name",
+    "rename": "Rename",
+    "model": "Prop",
+    "place": "Place it",
+    "place_hint": "The page closes while you place it, then comes back.",
+    "cancel": "Cancel",
+    "none": "Nothing here yet. Add one to start.",
+    "away": "Distance",
+    "actions": "Actions",
+    "col": {
+      "spawns": "Out today",
+      "trees": "Prop",
+      "decor": "Prop",
+      "fights": "Name"
+    },
+    "not_out": "Not out today",
+    "delete_ask": "Delete it?",
+    "sorted": "Nearest to you first"
+  },
+  "prop": {
+    "prop_xmas_ext": "Large Christmas tree",
+    "prop_xmas_tree_int": "Christmas tree",
+    "prop_snow_tree_04_d": "Snowy pine",
+    "prop_snow_tree_03_e": "Snowy pine, second style",
+    "xm3_prop_xm3_snowman_01a": "Snowman",
+    "xm3_prop_xm3_snowman_01b": "Snowman, second style",
+    "xm3_prop_xm3_snowman_01c": "Snowman, third style",
+    "xm3_prop_xm3_present_01a": "Present"
+  }
+}

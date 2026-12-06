@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+web/node_modules/
+
+# NUI build output — generated from web/ and built fresh in CI for releases.
+# Run `pnpm build` in web/ to regenerate it locally.
+ui/
+
+# Release artifacts
+build/
+*.zip
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Environment / secrets
+.env
+.env.*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.code-workspace
+/.agents
+
+# Admin-placed locations (written at runtime by /xmasplaces)
+data/*.json
+
+/preview/
+/showcase/
+
+# Design-check tool settings: local only.
+/.impeccable/

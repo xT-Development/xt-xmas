@@ -1,0 +1,1 @@
+Files in this folder are written by the server. `locations.json` holds the hunt spawns, trees, decorations and snowball fight spots placed with `/xmasadmin`; delete it to start over from the configs. Keep this folder: the server can't create it.

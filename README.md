@@ -1,42 +1,52 @@
-<div align="center">
-  <h1>xt-xmas</h1>
-  <a href="https://discord.xthrasherrr.dev"> <img align="center" src="https://user-images.githubusercontent.com/101474430/233859688-2b3b9ecc-41c8-41a6-b2e3-a9f1aad473ee.gif"/></a><br>
-</div>
+<p align="center">
+  <img src=".github/assets/readme-header.png" alt="xT Christmas: daily hunts, Santa's Workshop and the Great Snowball Fight. Runs on QBX, ESX, Ox and ND." width="100%">
+</p>
 
-# Features:
-- Built in "holiday karma" system to determine if players are "naughty or nice"
-- Exports to add/remove holiday karma from players. You can implement this into various jobs on your server
-  - Ex: Garbage collection increases karma
-  - Ex: Committing crime reduces karma
-- Spawn Santa Claus where players can speak to him to check if they are on the naughty or nice list
-- Spawn Christmas Trees around the server where players can check each of them once per script restart for presents
-- Set present loot pools based on naughty or nice status
-- Built in admin menu allowing admins to modify holiday karma for players in realtime
+<p align="center">
+  <a href="https://github.com/xT-Development/xt-xmas/releases/latest/download/xt-xmas.zip"><img src=".github/assets/download.png" alt="Download xt-xmas" width="280"></a>
+</p>
 
-# Dependencies:
-- [ox_lib](https://github.com/CommunityOx/ox_lib/releases)
-- [ox_inventory](https://github.com/CommunityOx/ox_inventory/releases)
-- [ox_target](https://github.com/CommunityOx/ox_target/releases)
-- [Renewed-Lib](https://github.com/Renewed-Scripts/Renewed-Lib)
+# xt-xmas
 
-# [Preview](https://streamable.com/aew0ps)
+A Christmas season for your FiveM server: daily collectible hunts, Santa's Workshop, an advent calendar and a naughty-or-nice score.
 
-# Exports
+Docs: https://docs.xthrasherrr.dev/free-resources/christmas
+
+## Features
+- Candy canes, gingerbread and ornaments hidden around the city every day
+- Santa's Workshop: trade collectibles for weapons, cash and karma
+- Advent calendar with 24 doors
+- Searchable Christmas trees; naughty players find coal
+- Admin page (`/xmasadmin`) with three tabs: Players (karma), Goal & event (the city goal's progress, target and spot, and starting or stopping the Great Snowball Fight) and Locations
+- The Great Snowball Fight: starts when the city goal is reached or an admin starts it; a timed zone on the map where everyone inside has their snowballs topped up
+- Snowball leaderboard: every snowball hit on another player counts, all season; the Workshop shows the top three and your rank
+- Locations tab: hunt spawns, trees, decorations and snowball fight spots, nearest first, with teleport, move, respawn, rename, delete and add (placed in the world with the entity placer), plus the decorations toggle
+
+## Dependencies
+ox_lib, oxmysql, ox_target (or sleepless_interact), ox_inventory, and OneSync turned on
+
+Start order: ox_lib, oxmysql, ox_inventory, ox_target or sleepless_interact, then xt-xmas.
+
+`/xmasadmin` needs the `admin` ace.
+
+## Configuration
+| File | Holds | Seen by |
+|---|---|---|
+| `configs/shared.lua` | karma tiers, collectibles, Santa, starting trees and decorations | server and players |
+| `configs/client.lua` | interaction system, search and pickup timings | players |
+| `configs/server.lua` | rewards, loot, advent prizes, goal, limits | server |
+| `configs/locations.lua` | starting pickup spots | server |
+
+The first start copies the pickup spots, trees, decorations and snowball fight spots into `data/locations.json`. From then on that file is the source: edit it in game on the admin page's Locations tab, or delete it to start over from the configs.
+
+Works with Qbox, ESX, ox_core and ND_Core. The candy cane and snowball launcher rewards need a recent game build.
+
+## Server exports
 ```lua
--- Client:
-local karma = LocalPlayer.state.holidayKarma
--- use player statebag to get player holiday_karma
--- do not attempt changes from the client. use the server exports
-
--- Server:
-exports['xt-xmas']:increaseHolidayKarma(source, amount)  -- increase player's holiday karma by specific amount
-exports['xt-xmas']:decreaseHolidayKarma(source, amount)  -- decrease player's holiday karma by specific amount
-exports['xt-xmas']:getHolidayKarma(source)               -- get player's holiday karma
-exports['xt-xmas']:setHolidayKarma(source, amount)       -- set player's holiday karma
-
+exports['xt-xmas']:GetKarma(source)
+exports['xt-xmas']:AddKarma(source, amount, reason)
+exports['xt-xmas']:RemoveKarma(source, amount, reason)
+exports['xt-xmas']:SetKarma(source, value)
+exports['xt-xmas']:GetKarmaTier(source) -- 'krampus' | 'naughty' | 'nice' | 'favourite'
 ```
-
-### **Why no present items?**
-I figured that there's a large chance some players in servers will "horde" their presents after the holidays. Most devs/owners will remove this script after the holiday seasons. With that, it would make the presents useless. With it giving players items as they check the tree, we can gaurantee they get their "rewards" as soon as they look for presents under each tree.
-
-## Happy Holidays from xT Development!
+The 1.x names (`increaseHolidayKarma`, `decreaseHolidayKarma`, `getHolidayKarma`, `setHolidayKarma`) still work this season and are deprecated.
