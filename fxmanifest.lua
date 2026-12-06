@@ -5,7 +5,7 @@ lua54 'yes'
 
 description 'Christmas season: daily hunts, Santa\'s Workshop, advent calendar'
 author 'xT Development'
-version '2.0.1'
+version '2.0.2'
 
 dependencies {
     'ox_lib',
