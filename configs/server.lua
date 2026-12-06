@@ -99,6 +99,4 @@ return {
         snowballs = 10,             -- everyone inside is topped up to this many
         refill = 15,                -- seconds between top-ups
     },
-
-    world = { decor = true },   -- first-run value; admins toggle decorations in the Admin tab (snow is left to the weather resource)
 }

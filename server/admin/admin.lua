@@ -7,8 +7,7 @@ local goal = require 'server.community.goal'
 local event = require 'server.community.event'
 local places = require 'server.world.places'
 
-local defaults = config.world or {}
-local world = { decor = defaults.decor ~= false }
+local world = { decor = true }
 
 db.ready(function()
     local stored = db.getWorld()
