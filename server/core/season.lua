@@ -4,6 +4,8 @@ local shared = require 'configs.shared'
 local places = require 'server.world.places'
 local db = require 'server.core.db'
 
+assert(lib.checkDependency('ox_lib', '3.32.2'))
+
 local resetHour = math.tointeger(config.dailyResetHour)
 if not resetHour or resetHour < 0 or resetHour > 23 then
     lib.print.warn('dailyResetHour must be a whole hour from 0 to 23; using 6')

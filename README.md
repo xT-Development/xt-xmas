@@ -23,7 +23,7 @@ Docs: https://docs.xthrasherrr.dev/free-resources/christmas
 - Locations tab: hunt spawns, trees, decorations and snowball fight spots, nearest first, with teleport, move, respawn, rename, delete and add (placed in the world with the entity placer), plus the decorations toggle
 
 ## Dependencies
-ox_lib, oxmysql, ox_target (or sleepless_interact), ox_inventory, and OneSync turned on
+ox_lib 3.32.2 or newer, oxmysql, ox_target (or sleepless_interact), ox_inventory, and OneSync turned on
 
 Start order: ox_lib, oxmysql, ox_inventory, ox_target or sleepless_interact, then xt-xmas.
 
